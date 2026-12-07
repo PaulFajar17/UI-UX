@@ -140,7 +140,8 @@ export function ScreenDeck({ group }: { group: ScreenGroup }) {
                 {i === active && (
                   <motion.span
                     layoutId={`pill-${group.id}`}
-                    className="absolute inset-0 rounded-2xl border-2 border-ink bg-[#d8eedf]"
+                    className="absolute inset-0 rounded-2xl border-2 border-ink"
+                    style={{ backgroundColor: group.tint ?? "#d8eedf" }}
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
