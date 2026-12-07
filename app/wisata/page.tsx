@@ -4,12 +4,13 @@ import { ArrowLeft, ExternalLink, Play, Sparkles } from "lucide-react";
 import { Background } from "@/components/Background";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { LengangGallery } from "@/components/LengangGallery";
+import { ScreenGallery } from "@/components/ScreenGallery";
 import { Reveal } from "@/components/Reveal";
 import {
   LENGANG,
   lengangAI,
   lengangFeatures,
+  lengangGroups,
   lengangProblems,
   lengangStats,
   lengangStatus,
@@ -122,7 +123,7 @@ export default function WisataPage() {
             body="Tiga kelompok layar: alur awal, aplikasi wisatawan, dan sisi pemerintah daerah. Layar panjang bisa digulir di dalam bingkai HP. Geser kartu untuk pindah layar, atau coba langsung prototipe interaktifnya."
           />
           <Reveal>
-            <LengangGallery />
+            <ScreenGallery groups={lengangGroups} activeColor={GREEN} id="lengang" />
           </Reveal>
         </div>
       </section>

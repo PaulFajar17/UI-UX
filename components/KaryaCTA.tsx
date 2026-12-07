@@ -7,7 +7,9 @@ import { projects } from "@/lib/data";
 
 /** Ajakan di beranda menuju halaman Karya. */
 export function KaryaCTA() {
-  const thumbs = projects.flatMap((p) => p.thumbs ?? []);
+  // Tiga gambar saja, diambil bergantian dari tiap proyek.
+  const lists = projects.map((p) => p.thumbs ?? []);
+  const thumbs = [0, 1, 2].flatMap((k) => lists.map((l) => l[k]).filter(Boolean)).slice(0, 3);
 
   return (
     <section className="py-24">

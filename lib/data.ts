@@ -9,17 +9,17 @@ export const TEAM_ORIGIN = "Pendidikan Teknik Informatika · Fakultas Teknik · 
 export type Member = {
   name: string;
   nim: string;
-  role: string; // ganti dengan role masing-masing, misal "UI Designer"
+  role: string; // role di proyek KONSEPIN (Tabel 1.3 laporan)
   color: string; // warna aksen kartu
   tint: string; // warna latar section saat kartu ini di depan
-  photo?: string; // contoh: "/tim/nabigh.jpg" (taruh file di folder public/tim, rasio 3:4)
+  photo?: string; // contoh: "/tim/nabigh.jpg" (taruh file di folder public/tim, rasio 4:5, mis. 800x1000)
 };
 
 export const members: Member[] = [
-  { name: "Nabigh Nailur Ridho", nim: "240533608084", role: "Role belum diisi", color: "#ff6b57", tint: "#ffe3dc" },
-  { name: "Nazwa Hilmia Zida", nim: "240533604545", role: "Role belum diisi", color: "#22c3a4", tint: "#d6f5ee" },
-  { name: "Paul Fajar Sabatino", nim: "240533609596", role: "Role belum diisi", color: "#ffc23d", tint: "#fff0c9" },
-  { name: "Yemima Natasha Henna", nim: "240533607246", role: "Role belum diisi", color: "#8b77ff", tint: "#e7e2ff" },
+  { name: "Nabigh Nailur Ridho", nim: "240533608084", role: "UI Designer", color: "#ff6b57", tint: "#ffe3dc", photo: "/tim/nabigh.jpg" },
+  { name: "Nazwa Hilmia Zida", nim: "240533604545", role: "UX Researcher", color: "#22c3a4", tint: "#d6f5ee", photo: "/tim/nazwa.jpg" },
+  { name: "Paul Fajar Sabatino", nim: "240533609596", role: "UX Designer", color: "#ffc23d", tint: "#fff0c9", photo: "/tim/paul.jpg" },
+  { name: "Yemima Natasha Henna", nim: "240533607246", role: "UX Researcher", color: "#8b77ff", tint: "#e7e2ff", photo: "/tim/yemima.jpg" },
 ];
 
 export type Project = {
@@ -47,12 +47,14 @@ export const projects: Project[] = [
   },
   {
     slug: "pendidikan",
-    title: "Pendidikan",
-    kicker: "Proyek berikutnya",
-    summary: "Proyek UI/UX berikutnya. Saat ini masih dalam tahap persiapan.",
-    status: "segera",
-    color: "#8b77ff",
-    tags: ["Segera hadir"],
+    title: "KONSEPIN",
+    kicker: "Pendidikan · Laporan UI/UX Design",
+    summary:
+      "Aplikasi mobile yang membantu mahasiswa DKV mengubah referensi menjadi konsep desain: kumpulkan referensi, rakit dan pilih konsep, catat revisi dosen, sampai jadi portofolio.",
+    status: "selesai",
+    color: "#2e2a6b",
+    tags: ["Figma", "Design Thinking", "Aplikasi mobile", "AI sebagai asisten"],
+    thumbs: ["/konsepin/10-papan-konsep.jpg", "/konsepin/04-beranda.jpg", "/konsepin/12-bandingkan-sketsa.jpg"],
   },
 ];
 
@@ -132,6 +134,7 @@ export type ScreenGroup = {
   id: string;
   label: string;
   accent: string;
+  tint?: string; // warna penanda layar aktif di daftar (default hijau muda)
   proto?: string;
   screens: Screen[];
 };
@@ -185,6 +188,166 @@ export const lengangGroups: ScreenGroup[] = [
       { title: "Ringkasan & Hotspot", note: "Jumlah titik per status, dan tabel hotspot yang paling sering padat.", image: "/lengang/g1-ringkasan-hotspot.jpg" },
       { title: "Detail Hotspot (AI)", note: "Prediksi per jam, pola terdeteksi, dan usulan pengelolaan berlabel Usulan AI.", image: "/lengang/g2-detail-hotspot.jpg" },
       { title: "Panel Pengelola", note: "Pengelola memperbarui status dengan satu ketukan, menggantikan perkiraan AI.", image: "/lengang/g3-panel-pengelola.jpg" },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* KONSEPIN (Pendidikan)                                                */
+/* Sumber: Laporan UI/UX Design KONSEPIN, Kelompok 4, Desember 2026.    */
+/* ------------------------------------------------------------------ */
+
+export const KONSEPIN = {
+  tagline: "Bikin konsep jadi gampang",
+  fullTitle:
+    "Perancangan Aplikasi Mobile “KONSEPIN” untuk Membantu Mahasiswa Desain Komunikasi Visual Mengubah Referensi Menjadi Konsep Desain",
+  figmaFile: "https://www.figma.com/design/Q66QXvCBWbKDJKwLOVTkIi",
+  proto:
+    "https://www.figma.com/proto/Q66QXvCBWbKDJKwLOVTkIi/KONSEPIN?node-id=7-845&starting-point-node-id=7%3A845&scaling=scale-down",
+  coral: "#ff5a36",
+  indigo: "#2e2a6b",
+  ai: "#8b6cff",
+};
+
+export const konsepinStats = [
+  { value: "4", label: "mahasiswa DKV diwawancarai" },
+  { value: "22", label: "layar mockup high-fidelity" },
+  { value: "100%", label: "task success rate (3 partisipan)" },
+  { value: "7,0 / 7", label: "rata-rata Single Ease Question" },
+];
+
+export const konsepinProblems = [
+  { title: "Tahap konsep paling berat", body: "Tiga dari empat narasumber kesulitan menggabungkan brief dengan referensi dan memilih satu konsep dari beberapa sketsa." },
+  { title: "Referensi berserakan", body: "Tersimpan sebagai like di media sosial, tautan di spreadsheet, dokumen, atau tab browser, lalu sulit ditemukan lagi." },
+  { title: "Feedback dosen tidak tercatat", body: "Masukan saat asistensi disampaikan lisan dan hanya diingat. Rekaman suara pun terlewat kalau lupa dinyalakan." },
+  { title: "Portofolio tertinggal", body: "Karya tersimpan di folder, tapi jarang diolah jadi portofolio karena menyusunnya memakan waktu." },
+];
+
+export const konsepinHMW = [
+  "Bagaimana kita dapat membantu mahasiswa DKV mengumpulkan referensi dari banyak platform ke satu tempat dengan cepat?",
+  "Bagaimana kita dapat membantu mereka merakit referensi dan brief menjadi konsep, lalu memilih konsep terbaik?",
+  "Bagaimana kita dapat membuat feedback dosen dan progres karya tercatat tanpa terasa ribet?",
+];
+
+export const konsepinAI = [
+  { name: "Brief ke Keyword", body: "AI membaca brief, lalu memberi kata kunci untuk mencari referensi.", example: "minimalis · warm tone · kopi lokal · logogram" },
+  { name: "Tag Otomatis Referensi", body: "Setiap referensi diberi label warna dominan, gaya, dan mood supaya bisa dicari lagi.", example: "warm tone · serif · earthy" },
+  { name: "Pertanyaan Pemantik", body: "AI memberi pertanyaan, bukan jawaban, saat pengguna macet di tahap konsep.", example: "Apa yang ingin dirasakan orang waktu lihat logo ini?" },
+  { name: "Transkrip Asistensi", body: "Rekaman asistensi diubah jadi checklist revisi yang bisa diedit sebelum disimpan.", example: "Sederhanakan logogram, kurangi garis kecil" },
+];
+
+export const konsepinFeatures = [
+  { name: "Simpan Referensi Cepat", level: "Must" },
+  { name: "Tag Otomatis Referensi (AI)", level: "Must" },
+  { name: "Papan Konsep", level: "Must" },
+  { name: "Brief ke Keyword (AI)", level: "Must" },
+  { name: "Bandingkan Sketsa", level: "Must" },
+  { name: "Pertanyaan Pemantik (AI)", level: "Should" },
+  { name: "Minta Pendapat lewat WhatsApp", level: "Should" },
+  { name: "Catatan Asistensi + Transkrip (AI)", level: "Should" },
+  { name: "Riwayat Progres", level: "Should" },
+  { name: "Portofolio Otomatis", level: "Could" },
+  { name: "Pengingat Deadline", level: "Could" },
+];
+
+export const konsepinColors = [
+  { name: "Primer · coral", hex: "#FF5A36", use: "Tombol utama, tab navigasi aktif", dark: true },
+  { name: "Sekunder · indigo", hex: "#2E2A6B", use: "Kartu utama, tab aktif, tombol sekunder", dark: true },
+  { name: "Aksen AI · ungu", hex: "#8B6CFF", use: "Hanya untuk elemen yang melibatkan AI", dark: true },
+  { name: "Aksen · kuning", hex: "#FFD23F", use: "Badge deadline dekat, latar brief", dark: false },
+  { name: "Sukses", hex: "#2BA36B", use: "Selesai atau terpilih", dark: true },
+  { name: "Latar", hex: "#FAF7F2", use: "Latar layar", dark: false },
+];
+
+export const konsepinTesting = {
+  intro:
+    "Usability testing dilakukan pada prototype Figma oleh tiga mahasiswa DKV lewat ponsel masing-masing, dengan empat tugas yang diturunkan dari How Might We.",
+  tasks: [
+    "Simpan satu referensi dari Pinterest ke tugas “Redesign Logo Kopi Senja”.",
+    "Buka Papan Konsep, lalu buka Pertanyaan Pemantik.",
+    "Bandingkan dua sketsa, lalu pilih satu konsep.",
+    "Rekam asistensi dan simpan checklist revisi hasil transkrip.",
+  ],
+  results: [
+    { value: "100%", label: "Task success rate", note: "Ketiga partisipan menyelesaikan keempat tugas." },
+    { value: "7,0", label: "SEQ (skala 1–7)", note: "Nilai tertinggi pada semua tugas." },
+    { value: "66,7", label: "Skor SUS", note: "Sedikit di bawah batas 68." },
+  ],
+  caveat:
+    "Skor SUS perlu dibaca hati-hati: dua partisipan memberi nilai 5 pada kesepuluh pernyataan, termasuk yang negatif, sehingga skornya jatuh ke 50 walau semua tugas berhasil. Skor dicatat apa adanya sebagai keterbatasan pengujian, dan kesimpulan kemudahan penggunaan terutama didasarkan pada task success rate dan SEQ.",
+  iteration:
+    "Tidak ada partisipan yang menemukan bagian membingungkan atau mengusulkan perubahan, sehingga desain tidak diubah. Pengujian berikutnya disarankan melibatkan lebih banyak partisipan.",
+};
+
+export const konsepinSteps = [
+  { name: "Empathize", body: "User interview dengan empat mahasiswa DKV dan competitive analysis terhadap Pinterest, Milanote, Notion, dan Behance." },
+  { name: "Define", body: "Affinity diagram tujuh tema, persona, POV statement, tiga How Might We, dan tiga research question." },
+  { name: "Ideate", body: "Prioritas fitur MoSCoW, sitemap, user flow, dan wireframe lima layar kunci." },
+  { name: "Prototype", body: "Design system, 22 layar mockup, dan prototype interaktif dari Splash sampai Buat Portofolio." },
+  { name: "Test", body: "Usability testing tiga partisipan: task success rate, SEQ, SUS, dan masukan pengguna." },
+];
+
+/** Layar dari file Figma KONSEPIN (halaman "3 · UI Design"). */
+export const konsepinGroups: ScreenGroup[] = [
+  {
+    id: "mulai",
+    label: "Mulai",
+    accent: "#2e2a6b",
+    tint: "#e6e4f5",
+    proto: KONSEPIN.proto,
+    screens: [
+      { title: "Splash", note: "Logo, maskot, dan tagline “Bikin konsep jadi gampang”.", image: "/konsepin/01-splash.jpg" },
+      { title: "Onboarding 1", note: "Simpan referensi dari TikTok, Instagram, Pinterest, atau Google ke tugasnya.", image: "/konsepin/02a-onboarding-1.jpg" },
+      { title: "Onboarding 2", note: "Rakit jadi konsep dibantu AI. AI hanya memberi keyword dan pertanyaan.", image: "/konsepin/02b-onboarding-2.jpg" },
+      { title: "Onboarding 3", note: "Catat revisi, simpan tiap versi karya, lalu jadikan portofolio.", image: "/konsepin/02c-onboarding-3.jpg" },
+      { title: "Login / Daftar", note: "Masuk dengan Google atau email, lalu isi nama, prodi, dan angkatan.", image: "/konsepin/03-login.jpg" },
+      { title: "Beranda", note: "Sapaan, kartu deadline terdekat, dan daftar tugas beserta tahapnya.", image: "/konsepin/04-beranda.jpg" },
+      { title: "Buat Tugas Baru", note: "Nama tugas, mata kuliah, deadline, brief, dan tombol AI untuk mencari keyword.", image: "/konsepin/05-buat-tugas.jpg" },
+      { title: "Beranda (kosong)", note: "Tampilan saat belum ada tugas, dengan satu ajakan yang jelas.", image: "/konsepin/22a-kosong-beranda.jpg" },
+    ],
+  },
+  {
+    id: "referensi",
+    label: "Referensi",
+    accent: "#ff5a36",
+    tint: "#ffe6df",
+    proto: KONSEPIN.proto,
+    screens: [
+      { title: "Detail Tugas · Referensi", note: "Brief, tahap pengerjaan, kartu AI “Keyword dari brief”, dan grid referensi dengan filter tag.", image: "/konsepin/06-referensi.jpg" },
+      { title: "Share Sheet", note: "Muncul di atas aplikasi lain: pilih tugas, lihat tag otomatis, lalu simpan.", image: "/konsepin/07-share-sheet.jpg" },
+      { title: "Detail Referensi", note: "Sumber, tag AI (warna, gaya, mood), catatan pribadi, dan bagian yang diambil.", image: "/konsepin/08-detail-referensi.jpg" },
+      { title: "Cari Referensi", note: "Cari referensi lintas tugas berdasarkan tag.", image: "/konsepin/09-cari-referensi.jpg" },
+      { title: "Referensi (kosong)", note: "Tampilan saat tugas belum punya referensi.", image: "/konsepin/22b-kosong-referensi.jpg" },
+    ],
+  },
+  {
+    id: "konsep",
+    label: "Konsep",
+    accent: "#6a4de0",
+    tint: "#efeaff",
+    proto: KONSEPIN.proto,
+    screens: [
+      { title: "Papan Konsep", note: "Moodboard per tugas. Brief selalu tersemat di atas agar konsep tidak menyimpang.", image: "/konsepin/10-papan-konsep.jpg" },
+      { title: "Pertanyaan Pemantik", note: "Tiga pertanyaan dari AI dengan kolom jawaban singkat. AI hanya bertanya.", image: "/konsepin/11-pertanyaan-pemantik.jpg" },
+      { title: "Bandingkan Sketsa", note: "Dua sampai tiga sketsa disandingkan dengan catatan plus-minus dan vote teman.", image: "/konsepin/12-bandingkan-sketsa.jpg" },
+      { title: "Minta Pendapat", note: "Pratinjau pesan WhatsApp berisi tautan vote.", image: "/konsepin/13-minta-pendapat.jpg" },
+      { title: "Halaman Vote Teman", note: "Halaman web yang bisa dibuka tanpa login dan tanpa memasang aplikasi.", image: "/konsepin/14-vote-teman.jpg" },
+    ],
+  },
+  {
+    id: "revisi",
+    label: "Revisi & final",
+    accent: "#1d1a4a",
+    tint: "#fff3c4",
+    proto: KONSEPIN.proto,
+    screens: [
+      { title: "Detail Tugas · Revisi", note: "Tombol rekam asistensi dan daftar sesi sebelumnya.", image: "/konsepin/15-revisi.jpg" },
+      { title: "Rekam Asistensi", note: "Status merekam, waktu, dan tombol berhenti.", image: "/konsepin/16-rekam-asistensi.jpg" },
+      { title: "Hasil Transkrip", note: "Ringkasan dan checklist revisi dari AI yang bisa diedit sebelum disimpan.", image: "/konsepin/17-hasil-transkrip.jpg" },
+      { title: "Detail Tugas · Final", note: "Riwayat versi karya (v1, v2, Final) tersusun otomatis.", image: "/konsepin/18-final.jpg" },
+      { title: "Portofolio", note: "Karya yang sudah selesai, siap dijadikan halaman portofolio.", image: "/konsepin/19-portofolio.jpg" },
+      { title: "Buat Portofolio", note: "Pilih template, pratinjau proses dari referensi sampai final, lalu bagikan.", image: "/konsepin/20-buat-portofolio.jpg" },
+      { title: "Profil", note: "Pengingat deadline dan sakelar untuk tiap fitur AI.", image: "/konsepin/21-profil.jpg" },
     ],
   },
 ];

@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Karya | Portofolio Kelompok 4",
-  description: "Proyek UI/UX Kelompok 4: LENGANG (Wisata Government) dan Pendidikan.",
+  description: "Proyek UI/UX Kelompok 4: LENGANG (Wisata Government) dan KONSEPIN (Pendidikan).",
 };
 
 export default function KaryaPage() {
