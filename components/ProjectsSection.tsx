@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Clock, Landmark, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Clock, FileText, Landmark, GraduationCap } from "lucide-react";
 import { projects } from "@/lib/data";
 
 const icons = { wisata: Landmark, pendidikan: GraduationCap } as const;
@@ -39,56 +39,70 @@ export function ProjectsSection() {
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ type: "spring", stiffness: 200, damping: 18, delay: i * 0.08 }}
               >
-                <Link href={`/${p.slug}`} className="group block card-soft overflow-hidden h-full">
-                  <div
-                    className="relative h-56 border-b-2 border-ink flex items-center justify-center overflow-hidden"
-                    style={{ backgroundColor: p.color }}
-                  >
-                    {p.thumbs ? (
-                      <div className="absolute inset-x-0 top-8 flex justify-center">
-                        {p.thumbs.map((src, k) => (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            key={src}
-                            src={src}
-                            alt=""
-                            className="w-28 h-52 object-cover object-top rounded-2xl border-2 border-ink shadow-[4px_4px_0_0_var(--color-ink)] transition-transform duration-500 group-hover:-translate-y-2"
-                            style={{
-                              transform: `rotate(${(k - 1) * 8}deg) translateY(${k === 1 ? -6 : 10}px)`,
-                              marginLeft: k ? -28 : 0,
-                              zIndex: k === 1 ? 2 : 1,
-                            }}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <motion.div
-                        className="w-24 h-24 rounded-[28px] bg-paper border-2 border-ink flex items-center justify-center shadow-[4px_4px_0_0_var(--color-ink)]"
-                        whileHover={{ rotate: -10, scale: 1.08 }}
-                      >
-                        <Icon size={44} className="text-ink" />
-                      </motion.div>
-                    )}
-                    <span className={`chip absolute top-4 left-4 ${done ? "bg-sun" : "bg-paper"}`}>
-                      {done ? "✓ Selesai" : (<><Clock size={12} /> Segera hadir</>)}
-                    </span>
-                  </div>
-                  <div className="p-6 md:p-7">
-                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-ink-soft mb-1">{p.kicker}</p>
-                    <div className="flex items-start justify-between gap-4">
-                      <h3 className="font-display text-2xl md:text-3xl font-bold text-ink">{p.title}</h3>
-                      <span className="shrink-0 w-11 h-11 rounded-full border-2 border-ink flex items-center justify-center transition-all duration-300 group-hover:bg-ink group-hover:text-cream group-hover:rotate-45">
-                        <ArrowUpRight size={20} />
+                <div className="group card-soft overflow-hidden h-full flex flex-col">
+                  <Link href={`/${p.slug}`} className="block flex-1">
+                    <div
+                      className="relative h-56 border-b-2 border-ink flex items-center justify-center overflow-hidden"
+                      style={{ backgroundColor: p.color }}
+                    >
+                      {p.thumbs ? (
+                        <div className="absolute inset-x-0 top-8 flex justify-center">
+                          {p.thumbs.map((src, k) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              key={src}
+                              src={src}
+                              alt=""
+                              className="w-28 h-52 object-cover object-top rounded-2xl border-2 border-ink shadow-[4px_4px_0_0_var(--color-ink)] transition-transform duration-500 group-hover:-translate-y-2"
+                              style={{
+                                transform: `rotate(${(k - 1) * 8}deg) translateY(${k === 1 ? -6 : 10}px)`,
+                                marginLeft: k ? -28 : 0,
+                                zIndex: k === 1 ? 2 : 1,
+                              }}
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        <motion.div
+                          className="w-24 h-24 rounded-[28px] bg-paper border-2 border-ink flex items-center justify-center shadow-[4px_4px_0_0_var(--color-ink)]"
+                          whileHover={{ rotate: -10, scale: 1.08 }}
+                        >
+                          <Icon size={44} className="text-ink" />
+                        </motion.div>
+                      )}
+                      <span className={`chip absolute top-4 left-4 ${done ? "bg-sun" : "bg-paper"}`}>
+                        {done ? "✓ Selesai" : (<><Clock size={12} /> Segera hadir</>)}
                       </span>
                     </div>
-                    <p className="mt-3 text-ink-soft leading-relaxed">{p.summary}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {p.tags.map((t) => (
-                        <span key={t} className="chip">{t}</span>
-                      ))}
+                    <div className="p-6 md:p-7">
+                      <p className="text-xs font-bold uppercase tracking-[0.15em] text-ink-soft mb-1">{p.kicker}</p>
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="font-display text-2xl md:text-3xl font-bold text-ink">{p.title}</h3>
+                        <span className="shrink-0 w-11 h-11 rounded-full border-2 border-ink flex items-center justify-center transition-all duration-300 group-hover:bg-ink group-hover:text-cream group-hover:rotate-45">
+                          <ArrowUpRight size={20} />
+                        </span>
+                      </div>
+                      <p className="mt-3 text-ink-soft leading-relaxed">{p.summary}</p>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {p.tags.map((t) => (
+                          <span key={t} className="chip">{t}</span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                  {p.paper && (
+                    <div className="px-6 md:px-7 pb-6">
+                      <a
+                        href={p.paper}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-cream"
+                      >
+                        <FileText size={16} /> Baca paper (Google Drive)
+                      </a>
+                    </div>
+                  )}
+                </div>
               </motion.div>
             );
           })}

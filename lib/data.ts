@@ -31,6 +31,7 @@ export type Project = {
   color: string;
   tags: string[];
   thumbs?: string[];
+  paper?: string; // link Google Drive paper/laporan proyek
 };
 
 export const projects: Project[] = [
@@ -44,6 +45,7 @@ export const projects: Project[] = [
     color: "#24563f",
     tags: ["Figma", "Design Thinking", "Tourism Crowd Intelligence"],
     thumbs: ["/lengang/01-beranda.jpg", "/lengang/02-detail-destinasi.jpg", "/lengang/03-rencana-b.jpg"],
+    paper: "https://drive.google.com/file/d/1SOJtWb0rO2K9gvuRUfVB4Jj9_EkTXfP2/view?usp=sharing",
   },
   {
     slug: "pendidikan",
@@ -55,6 +57,7 @@ export const projects: Project[] = [
     color: "#2e2a6b",
     tags: ["Figma", "Design Thinking", "Aplikasi mobile", "AI sebagai asisten"],
     thumbs: ["/konsepin/10-papan-konsep.jpg", "/konsepin/04-beranda.jpg", "/konsepin/12-bandingkan-sketsa.jpg"],
+    paper: "https://drive.google.com/file/d/1AFjgjxznI5agm5ov55s2RZ08S06hiSI7/view?usp=sharing",
   },
 ];
 
