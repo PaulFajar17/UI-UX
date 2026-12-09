@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Play, Sparkles } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, Play, Sparkles } from "lucide-react";
 import { Background } from "@/components/Background";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -90,6 +90,11 @@ export default function PendidikanPage() {
                 <a href={KONSEPIN.figmaFile} target="_blank" rel="noopener noreferrer" className="btn-ghost">
                   File Figma <ExternalLink size={16} />
                 </a>
+                {project.paper && (
+                  <a href={project.paper} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                    <FileText size={16} /> Baca paper
+                  </a>
+                )}
               </div>
             </Reveal>
 
